@@ -14,7 +14,7 @@ kubectl create secret generic openvpn \
 ```
 
 ### Ingress
-Expects an ingress nginx service to manage ingress.
+Expects an ingress traefik service to manage ingress.
 
 ## Installation
 ```

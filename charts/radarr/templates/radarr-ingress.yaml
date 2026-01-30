@@ -3,7 +3,7 @@ kind: Ingress
 metadata:
   name: radarr-ingress
 spec:
-  ingressClassName: nginx
+  ingressClassName: traefik
   rules:
   - host: {{ .Values.ingress.hostname }}
     http:

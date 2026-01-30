@@ -3,7 +3,7 @@ kind: Ingress
 metadata:
   name: transmission-openvpn-ingress
 spec:
-  ingressClassName: nginx
+  ingressClassName: traefik
   rules:
   - host: {{ .Values.ingress.hostname }}
     http:
