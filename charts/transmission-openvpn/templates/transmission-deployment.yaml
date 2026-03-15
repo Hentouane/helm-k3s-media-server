@@ -22,7 +22,7 @@ spec:
 {{ toYaml .Values.volumes | indent 6 }}
       containers:
         - name: transmission-openvpn
-          image: haugene/transmission-openvpn:latest
+          image: haugene/transmission-openvpn:5.3.2
           imagePullPolicy: Always
           env:
 {{ toYaml .Values.env | indent 12 }}

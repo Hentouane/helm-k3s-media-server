@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: flaresolverr
+  name: flaresolverr
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: flaresolverr
+  template:
+    metadata:
+      labels:
+        app: flaresolverr
+    spec:
+  {{- with .Values.nodeSelector }}
+      nodeSelector:
+{{ toYaml . | indent 8 }}
+  {{- end }}
+      containers:
+      - image: ghcr.io/flaresolverr/flaresolverr:latest
+        imagePullPolicy: Always
+        name: flaresolverr
+        env:
+{{ toYaml .Values.env | indent 12 }}
+        readinessProbe:
+          tcpSocket:
+            port: 8191
+        resources:
+{{ toYaml .Values.resources | indent 12 }}
+        ports:
+        - name: flaresolverr
+          containerPort: 8191
+          protocol: TCP

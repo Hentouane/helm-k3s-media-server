@@ -46,6 +46,30 @@ bazarr:
       mountPath: "/movies"
       subPath: "jellyfin/movies"
 
+# Flaresolverr values
+flaresolverr:
+  env:
+  - name: PUID
+    value: "1000"
+  - name: PGID
+    value: "1000"
+
+  ingress:
+    hostname: flare.radi
+
+  nodeSelector:
+    kubernetes.io/arch: amd64
+
+  # resources:
+  #   requests:
+  #     memory: 128Mi
+  #     cpu: 0.1
+  #   limits:
+  #     memory: 256Mi
+  #     cpu: 0.5
+
+  svcName: flare-svc
+
 # Jackett values
 jackett:
   env:

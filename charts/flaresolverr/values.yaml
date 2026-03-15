@@ -1,0 +1,13 @@
+env:
+  - name: PUID
+    value: "1000"
+  - name: PGID
+    value: "1000"
+
+ingress:
+  hostname: flare.radi
+
+nodeSelector:
+  kubernetes.io/arch: amd64
+
+svcName: flare-svc
