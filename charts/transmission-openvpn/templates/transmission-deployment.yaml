@@ -28,10 +28,11 @@ spec:
 {{ toYaml .Values.env | indent 12 }}
           livenessProbe:
             exec:
-              command: ["ping", "-I", "tun0", "-c", "1", "cnn.com"]
-            failureThreshold: 3
-            initialDelaySeconds: 10
-            periodSeconds: 10
+              command: ["sh", "-c", "ping -I tun0 -c 1 -W 5 1.1.1.1 || ping -I tun0 -c 1 -W 5 8.8.8.8"]
+            initialDelaySeconds: 60
+            periodSeconds: 30
+            timeoutSeconds: 15
+            failureThreshold: 5
             successThreshold: 1
           # readinessProbe:
           #   httpGet:
