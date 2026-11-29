@@ -19,8 +19,8 @@ spec:
 {{ toYaml . | indent 8 }}
   {{- end }}
       containers:
-      - image: ghcr.io/flaresolverr/flaresolverr:latest
-        imagePullPolicy: Always
+      - image: {{ .Values.image }}
+        imagePullPolicy: {{ .Values.imagePullPolicy }}
         name: flaresolverr
         env:
 {{ toYaml .Values.env | indent 12 }}

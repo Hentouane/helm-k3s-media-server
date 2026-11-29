@@ -35,3 +35,7 @@ volumeMounts:
     mountPath: "/config"
   - name: "downloads-data"
     mountPath: "/downloads"
+
+# Pinned by digest (v0.25.56-ls50) so ArgoCD sync state is meaningful. Bump deliberately.
+image: "docker.io/linuxserver/jackett@sha256:edb8935e0a769d3dff9bbc8d63723bce3adae9f5bb07feae17648bf5d2fca3c3"
+imagePullPolicy: IfNotPresent
