@@ -22,7 +22,8 @@ spec:
       volumes:
 {{ toYaml .Values.volumes | indent 6 }}
       containers:
-      - image: linuxserver/jellyfin
+      - image: {{ .Values.image }}
+        imagePullPolicy: {{ .Values.imagePullPolicy }}
         name: jellyfin
         readinessProbe:
           httpGet:

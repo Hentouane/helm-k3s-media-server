@@ -21,8 +21,8 @@ spec:
       volumes:
 {{ toYaml .Values.volumes | indent 6 }}
       containers:
-      - image: linuxserver/jackett:latest
-        imagePullPolicy: Always
+      - image: {{ .Values.image }}
+        imagePullPolicy: {{ .Values.imagePullPolicy }}
         name: jackett
         env:
 {{ toYaml .Values.env | indent 12 }}

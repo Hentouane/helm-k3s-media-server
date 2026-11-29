@@ -48,3 +48,6 @@ volumeMounts:
   - name: "downloads-data"
     mountPath: "/downloads/transmission"
 
+# Pinned by digest (5.3.2) so ArgoCD sync state is meaningful. Bump deliberately.
+image: "docker.io/haugene/transmission-openvpn@sha256:ecc30da79114d801295fd10a5dbaf8640b19707d012fb55be0671ddbe0503037"
+imagePullPolicy: IfNotPresent

@@ -17,3 +17,7 @@ volumeMounts:
   - name: "media-ssd"
     mountPath: "/data/tv"
     subPath: "jellyfin/tv"
+
+# Pinned by digest (jellyfin 12.4) so ArgoCD sync state is meaningful. Bump deliberately.
+image: "docker.io/linuxserver/jellyfin@sha256:1c60c32d1de1529cc58ea6c7879dd47f89d0d88082b085a66214243de3150b5c"
+imagePullPolicy: IfNotPresent

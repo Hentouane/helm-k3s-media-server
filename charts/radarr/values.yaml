@@ -41,3 +41,7 @@ volumeMounts:
     mountPath: "/downloads/transmission"
   - name: movies
     mountPath: "/movies"
+
+# Pinned by digest (7.0.3.10918-ls328) so ArgoCD sync state is meaningful. Bump deliberately.
+image: "docker.io/linuxserver/radarr@sha256:044788f5508b7f67a3e0368cdd142c77c4d4cd5aec2efaba53e1a68b6b6231e7"
+imagePullPolicy: IfNotPresent
